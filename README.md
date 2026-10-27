@@ -40,6 +40,7 @@ jupyter lab
 ## Repository structure
 
 ```
+├── scripts/          Stand-alone scripts (e.g. one-command reproduction of the paper's example)
 ├── src/hhl/          Reusable code (circuit construction, analysis, plotting)
 ├── notebooks/        Step-by-step notebooks, from the basics to the HHL study
 ├── tests/            Unit tests (pytest)
