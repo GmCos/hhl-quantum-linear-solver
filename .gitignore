@@ -34,3 +34,6 @@ env/
 # IBM Quantum credentials (never commit these)
 qiskit-ibm.json
 .env
+
+# LaTeX temporary files
+tmp*.tmp

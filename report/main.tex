@@ -1,0 +1,80 @@
+% =====================================================================
+%  HHL: The Promise and Its Conditions
+%  Synthesis report -- UE "Lecture d'article et documentation scientifique"
+%  M2 Informatique (AI), Universite de Bordeaux, 2026-2027
+%
+%  Length limit: 4 pages (to be confirmed on Moodle), bibliography included?
+%  -> check on Moodle too. Build: latexmk -pdf main.tex
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Encoding, fonts, language ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{microtype}
+
+% ---------- Page layout (compact, for a 4-page limit) ----------
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small HHL: The Promise and Its Conditions}
+\fancyhead[R]{\small G.~Causse}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Tighter section spacing
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{1.2ex plus .5ex minus .2ex}{0.6ex plus .2ex}
+\titlespacing*{\subsection}{0pt}{1ex plus .4ex minus .2ex}{0.4ex plus .2ex}
+
+% ---------- Maths and quantum notation ----------
+\usepackage{amsmath,amssymb}
+\usepackage{braket}          % \ket{0}, \bra{u}, \braket{u|v}
+% \usepackage{quantikz}      % uncomment to draw the HHL circuit (Section 3)
+
+% ---------- Figures, tables, lists ----------
+\usepackage{graphicx}
+\graphicspath{{figures/}{../results/figures/}}
+\usepackage{booktabs}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}
+\setlist{itemsep=1pt,topsep=3pt}
+
+% ---------- References and links ----------
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+% ---------- Title block ----------
+\title{\vspace{-1.5cm}\textbf{HHL: The Promise and Its Conditions}\\[0.3em]
+  \large A critical reading of Zaman, Morrell \& Wong,
+  \emph{A Step-by-Step HHL Algorithm Walkthrough} (IEEE Access, 2023)}
+\author{Guilhem Causse\\
+  \small M2 Computer Science (Artificial Intelligence), Universit\'e de Bordeaux\\
+  \small Supervisor: Pierre Ramet (LaBRI)}
+\date{\small December 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+  % Write last (5-6 lines): context, what the paper does, what I did, main takeaway.
+  \textit{[Abstract -- to be written last.]}
+\end{abstract}
+
+\input{sections/01_introduction}
+\input{sections/02_background}
+\input{sections/03_hhl_algorithm}
+\input{sections/04_worked_example}
+\input{sections/05_discussion}
+\input{sections/06_conclusion}
+
+\bibliographystyle{unsrtnat}
+\bibliography{../references}
+
+\end{document}
