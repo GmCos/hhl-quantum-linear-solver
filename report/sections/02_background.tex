@@ -1,7 +1,55 @@
 \section{Background}
 \label{sec:background}
-% Target length: ~1/2 page
-% - Qubits, amplitude encoding vs basis encoding
-% - Superposition and measurement
-% - Entanglement
-% - Quantum Fourier transform and quantum phase estimation (QPE)
+% Target length: ~1/2 page. First draft (14/11) -- reread and rewrite in my own words.
+
+\paragraph{Qubits and amplitude encoding.}
+A qubit is a unit vector $\alpha\ket{0}+\beta\ket{1}$ with
+$|\alpha|^2+|\beta|^2=1$; a register of $n$ qubits holds $N=2^n$ complex
+amplitudes. HHL uses \emph{amplitude encoding}: a normalised vector
+$\mathbf{b}\in\mathbb{C}^N$ is stored as
+$\ket{b}=\sum_{i} b_i\ket{i}/\|\mathbf{b}\|$, which needs only $n=\log_2 N$
+qubits.
+
+\paragraph{Measurement and interference.}
+Measuring $\ket{b}$ returns $i$ with probability $|b_i|^2$ and destroys the
+superposition, so a single run reveals one index, not the whole vector.
+Gates are unitary: amplitudes, unlike probabilities, can have opposite signs
+and cancel. This \emph{interference} is what turns a \emph{relative phase},
+invisible to a direct measurement, into a measurable probability.
+
+\paragraph{Entanglement.}
+A multi-register state is entangled when it cannot be written as a product,
+e.g.\ $(\ket{00}+\ket{11})/\sqrt{2}$. In HHL, an auxiliary register becomes
+entangled with the system register to label eigencomponents; it must be
+disentangled at the end (\emph{uncomputation}), since a register that keeps
+track of which branch was taken suppresses interference.
+
+\paragraph{Quantum Fourier transform.}
+The QFT maps $\ket{j}\mapsto \frac{1}{\sqrt{N}}\sum_{k=0}^{N-1}
+e^{2\pi i jk/N}\ket{k}$ using $O(n^2)$ gates. Its inverse does the converse:
+a state whose phase advances by $j/N$ of a turn from one basis state to the
+next is mapped to $\ket{j}$.
+
+\paragraph{Quantum phase estimation (QPE).}
+Let $U\ket{u}=e^{2\pi i\varphi}\ket{u}$ with $\varphi\in[0,1)$. Each of $n$
+clock qubits is put in $(\ket{0}+\ket{1})/\sqrt{2}$ and qubit $j$ controls
+$U^{2^j}$. Because $\ket{u}$ is an eigenvector, the phase is \emph{kicked
+back} onto the control: qubit $j$ acquires $e^{2\pi i\,2^j\varphi}$, i.e.\
+$\varphi$ shifted by $j$ binary digits. The clock register is then
+$\frac{1}{\sqrt{N}}\sum_k e^{2\pi i\varphi k}\ket{k}$, and the inverse QFT
+yields $\ket{2^n\varphi}$: exactly if $\varphi$ has $n$ binary digits,
+otherwise the closest $n$-bit estimate with probability at least
+$4/\pi^2$~\cite{nielsen2010qcqi}. % TODO check: N&C, section 5.2
+With $U=e^{iAt}$ for a Hermitian $A$, an eigenvalue $\lambda$ gives
+$\varphi=\lambda t/2\pi$: QPE writes the eigenvalues of $A$ in the clock
+register, which is the first step of HHL~\cite{harrow2009hhl}
+(\cref{fig:qpe}).
+
+\begin{figure}[t]
+  \centering
+  % TODO: my own QPE diagram (H on clock qubits, controlled U^{2^j},
+  % inverse QFT, measurement) -- e.g. with quantikz.
+  \fbox{\parbox{0.9\linewidth}{\centering\vspace{2em}QPE circuit (to draw)\vspace{2em}}}
+  \caption{Quantum phase estimation with $n$ clock qubits.}
+  \label{fig:qpe}
+\end{figure}
