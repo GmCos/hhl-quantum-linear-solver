@@ -3,8 +3,8 @@
 %  Synthesis report -- UE "Lecture d'article et documentation scientifique"
 %  M2 Informatique (AI), Universite de Bordeaux, 2026-2027
 %
-%  Length limit: 4 pages (to be confirmed on Moodle), bibliography included?
-%  -> check on Moodle too. Build: latexmk -pdf main.tex
+%  Length limit: 4 pages, bibliography included?
+%  Build: latexmk -pdf main.tex
 % =====================================================================
 \documentclass[11pt,a4paper]{article}
 
@@ -33,7 +33,7 @@
 % ---------- Maths and quantum notation ----------
 \usepackage{amsmath,amssymb}
 \usepackage{braket}          % \ket{0}, \bra{u}, \braket{u|v}
-% \usepackage{quantikz}      % uncomment to draw the HHL circuit (Section 3)
+\usepackage{quantikz}        % quantum circuits (Figures 1 and 2)
 
 % ---------- Figures, tables, lists ----------
 \usepackage{graphicx}
