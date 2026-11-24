@@ -1,13 +1,13 @@
 """
-Exercise: quantum phase estimation (QPE) with 3 clock qubits.
+Quantum phase estimation (QPE) with 3 clock qubits.
 
 Goal
 ----
 U has an eigenvector |psi> with U|psi> = exp(2*pi*i*phi) |psi>.
 We want to read phi in binary on 3 clock qubits.
 
-    Part 1: U = T gate, eigenvector |1>, phi = 1/8  -> expected: '001' with probability 1
-    Part 2: same circuit with phi = 1/3              -> expected: spread around '011'
+    Part 1: U = T gate, eigenvector |1>, phi = 1/8  -> '001' with probability 1
+    Part 2: same circuit with phi = 1/3              -> spread around '011' (~69 %)
 
 Qubit layout
 ------------
@@ -30,7 +30,7 @@ TARGET = N_CLOCK     # index of the target qubit (q3)
 
 
 def inverse_qft(n: int) -> QuantumCircuit:
-    """Inverse quantum Fourier transform on n qubits (given, nothing to do here).
+    """Inverse quantum Fourier transform on n qubits.
 
     It "peels" the binary digits of the phase one by one: each controlled
     phase with a negative angle removes the contribution of a digit that
@@ -57,31 +57,25 @@ def build_qpe(phi: float) -> QuantumCircuit:
     qc = QuantumCircuit(N_CLOCK + 1, N_CLOCK)
 
     # --- Step 0: prepare the target in the eigenvector |1> --------------
-    # TODO: one gate on qubit TARGET
-    #       hint: which gate turns |0> into |1>?
-
     qc.x(TARGET)
 
     # --- Step 1: put every clock qubit in |+> ---------------------------
-
     for j in range(N_CLOCK):
         qc.h(j)
 
     qc.barrier()
 
     # --- Step 2: controlled U^(2^j), clock qubit j as control ----------
-
     for j in range(N_CLOCK):
         angle = 2 * pi * (2**j) * phi
         qc.cp(angle, j, TARGET)
 
     qc.barrier()
 
-    # --- Step 3: inverse QFT on the clock register (given) -------------
+    # --- Step 3: inverse QFT on the clock register ----------------------
     qc.compose(inverse_qft(N_CLOCK), qubits=range(N_CLOCK), inplace=True)
 
     # --- Step 4: measure the clock register -----------------------------
-
     for j in range(N_CLOCK):
         qc.measure(j, j)
 
@@ -107,7 +101,7 @@ if __name__ == "__main__":
     plot_histogram(counts, title=f"QPE, phi = {phi:.3f}")
     plt.show()
 
-    # Part 2: uncomment once Part 1 works
+    # Part 2: phase not exactly representable on 3 bits
     phi = 1 / 3
     counts = run(phi)
     print(f"phi = {phi}: {counts}")
