@@ -1,0 +1,49 @@
+% Appendix: counted outside the 4-page limit (A. Guermouche, 27/11/2026).
+\section{Supplementary Figures and Results}
+\label{app:supplementary}
+% Number appendix floats A.1, A.2... so they are not confused with the main text.
+\setcounter{figure}{0}\setcounter{table}{0}
+\renewcommand{\thefigure}{A.\arabic{figure}}\renewcommand{\theHfigure}{A.\arabic{figure}}
+\renewcommand{\thetable}{A.\arabic{table}}\renewcommand{\theHtable}{A.\arabic{table}}
+
+\begin{figure}[h]
+  \centering
+  \begin{quantikz}[row sep=0.25cm, column sep=0.35cm]
+    \lstick{$q_0\colon\ket{0}$} & \gate{H} & \ctrl{3} & \qw        & \qw        & \gate[3]{\mathrm{QFT}^\dagger} & \meter{} \\
+    \lstick{$q_1\colon\ket{0}$} & \gate{H} & \qw      & \ctrl{2}   & \qw        & \qw                            & \meter{} \\
+    \lstick{$q_2\colon\ket{0}$} & \gate{H} & \qw      & \qw        & \ctrl{1}   & \qw                            & \meter{} \\
+    \lstick{$\ket{u}$}          & \qw      & \gate{U} & \gate{U^2} & \gate{U^4} & \qw                            & \qw
+  \end{quantikz}
+  \caption{Quantum phase estimation with $n=3$ clock qubits. Clock qubit $j$
+    controls $U^{2^j}$ and acquires the phase $e^{2\pi i\,2^j\varphi}$; the
+    inverse QFT turns these phases into the binary digits of $\varphi$.}
+  \label{fig:qpe}
+\end{figure}
+
+\begin{table}[h]
+  \centering
+  \small
+  \caption{Results with the ancilla measured in $\ket{1}$. Ratio:
+    $P(b=1,a=1)/P(b=0,a=1)$, equal to $9$ in theory.}
+  \label{tab:results}
+  \begin{tabular}{lccc}
+    \toprule
+    Run & Ratio & $P(b=1\mid a=1)$ & $P(a=1)$ \\
+    \midrule
+    Theory                                   & 9.00 & 0.900 & 0.625 \\
+    My simulation, ideal                     & 8.91 & 0.899 & 0.632 \\
+    My simulation, noise $p_2=1\%$           & 4.86 & 0.829 & 0.609 \\
+    My simulation, santiago noise model      & 4.79 & 0.827 & 0.603 \\
+    Paper~\cite{zaman2023hhl}, IBM simulator (its Fig.~4)            & 8.95 & 0.900 & 0.627 \\
+    Paper~\cite{zaman2023hhl}, \texttt{ibmq\_santiago} (its Fig.~5)  & 2.54 & 0.718 & 0.503 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.6\linewidth]{hhl_noise_sweep}
+  \caption{Fraction of $b=1$ among successful runs, $P(b=1\mid a=1)$, versus
+    the two-qubit gate error $p_2$ of the simple noise model.}
+  \label{fig:noise}
+\end{figure}
