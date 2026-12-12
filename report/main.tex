@@ -64,8 +64,17 @@
 \thispagestyle{fancy}
 
 \begin{abstract}
-  % Write last (5-6 lines): context, what the paper does, what I did, main takeaway.
-  \textit{[Abstract -- to be written last.]}
+  The HHL algorithm promises to solve a linear system $A\mathbf{x}=\mathbf{b}$
+  at a cost that grows only like $\log N$, exponentially faster than classical
+  methods. Zaman, Morrell and Wong explain it step by step on a $2\times2$
+  system solved with four qubits. This report presents the algorithm,
+  reproduces their example in Qiskit and extends it with noisy simulations and
+  a gate count: the expected $1:9$ ratio is recovered on an ideal simulator,
+  but the circuit already needs 18 CNOTs and a $1\%$ error per CNOT nearly
+  halves the ratio. Drawing on the literature, it then shows that the
+  speed-up holds only under strict conditions on the input, the matrix and
+  the output, which the paper's example meets trivially and partly by
+  construction.
 \end{abstract}
 
 \input{sections/01_introduction}
