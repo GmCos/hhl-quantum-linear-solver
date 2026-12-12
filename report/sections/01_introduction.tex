@@ -1,9 +1,29 @@
 \section{Introduction}
 \label{sec:introduction}
-% Target length: ~1/2 page
-% - Ax = b everywhere (simulation, optimisation, machine learning)
-% - The promise of HHL: cost in log N instead of poly(N)
-% - What the paper is (pedagogical walkthrough, 2x2 example, 4 qubits) and its goal
-% - Research question + outline of this report
+% Target length: ~1/3 page.
 
-\nocite{zaman2023hhl} % remove once the paper is cited in the text
+Solving a linear system $A\mathbf{x}=\mathbf{b}$ is at the heart of
+scientific computing, where discretised partial differential equations lead
+to large sparse systems, and of machine learning, from least squares to
+kernel methods. For an $N\times N$ system, any classical method costs at
+least on the order of $N$, if only to read $\mathbf{b}$ and write
+$\mathbf{x}$. In 2009, Harrow, Hassidim and Lloyd~\cite{harrow2009hhl}
+proposed a quantum algorithm, HHL, whose cost grows only like $\log N$, under
+conditions that \cref{sec:discussion} examines. This promise of an
+exponential speed-up has made HHL a building block of many quantum machine
+learning algorithms~\cite{duan2020survey}.
+
+Zaman, Morrell and Wong~\cite{zaman2023hhl} do not propose a new method.
+Their paper is pedagogical: it follows every qubit of HHL on a $2\times2$
+system solved with four qubits, writes out each intermediate state, provides
+code, and runs the circuit on a simulator and on an IBM quantum computer. Its
+goal is to consolidate the basic concepts of quantum computing through one
+complete algorithm.
+
+This report asks what such a walkthrough teaches, and what it leaves out:
+can HHL really solve linear systems exponentially faster than classical
+methods, and under which conditions? \Cref{sec:background,sec:hhl} present
+the concepts and the algorithm. \Cref{sec:example} reproduces the paper's
+example and extends it with noisy simulations and a gate count.
+\Cref{sec:discussion} discusses the conditions of the speed-up, the limits
+of the example, and the algorithms that followed HHL.
