@@ -46,7 +46,7 @@ All numbers are in `results/reproduction/results.json`.
 ## Getting started
 
 ```bash
-git clone https://github.com/guicausse/hhl-quantum-linear-solver.git
+git clone https://github.com/GmCos/hhl-quantum-linear-solver.git
 cd hhl-quantum-linear-solver
 python -m venv .venv
 source .venv/bin/activate
@@ -64,7 +64,6 @@ python scripts/run_reproduction.py   # run all experiments, save results and fig
 ```
 ├── scripts/          Stand-alone scripts (e.g. one-command reproduction of the paper's example)
 ├── src/hhl/          Reusable code (the paper's circuit, analysis of the measurements)
-├── notebooks/        Step-by-step notebooks (to come)
 ├── tests/            Unit tests (pytest)
 ├── results/          Figures used in the report and raw results (JSON)
 ├── learning/         Learning notes and exercises (Exo7 "Quantum" course, etc.)
