@@ -1,5 +1,18 @@
 \section{Conclusion}
 \label{sec:conclusion}
-% Target length: ~1/4 page
-% - What the paper does well, what it leaves out
-% - Perspectives
+% Target length: ~1/4 page.
+
+Zaman, Morrell and Wong make HHL concrete. By writing out every state of a
+four-qubit circuit, they show how phase estimation, a controlled rotation and
+uncomputation together divide by the eigenvalues of $A$, and their example is
+easy to reproduce: my simulation recovers the $1:9$ ratio. What the
+walkthrough cannot show is when the algorithm is worth running. Its example
+meets Aaronson's four conditions trivially, its circuit is built from
+eigenvalues computed in advance, and even this smallest case needs 18 CNOTs
+and is spoilt by noise. The exponential speed-up is therefore not a property
+of HHL alone, but of HHL together with fast state preparation, sparse and
+well-conditioned matrices, and a question that needs only a few numbers about
+$\ket{x}$. A natural next step would be an example whose eigenvalues are not
+known in advance, with Hamiltonian simulation and a clock that only
+approximates them, or the same problem solved with the quantum singular value
+transformation.
