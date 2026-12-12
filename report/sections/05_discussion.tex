@@ -1,11 +1,67 @@
 \section{Critical Discussion}
 \label{sec:discussion}
-% Target length: ~1 page
-% - Conditions for the exponential speed-up (Aaronson, "Read the fine print")
-% - Incomplete complexity comparison (kappa, epsilon, sparsity)
-% - Circularity of the example (eigenvalues computed classically)
-% - Noise and the NISQ era (VQLS as an alternative)
-% - Link with quantum machine learning and dequantization (Tang)
-% - Successors: Childs-Kothari-Somma, QSVT
-% - Moved from Section 3: with finite precision, a small eigenvalue may be rounded to 0,
-%   so the clock size must grow with kappa.
+% Target length: ~1 page.
+
+\paragraph{The promise, stated precisely.}
+The paper compares $O(\log N)$ for HHL with $O(N)$ for the conjugate gradient
+method on sparse matrices~\cite{zaman2023hhl}. These figures keep only $N$.
+For a matrix with at most $s$ non-zero entries per row and a target error
+$\varepsilon$, HHL runs in $\tilde{O}(\log(N)\,s^2\kappa^2/\varepsilon)$,
+against $O(Ns\sqrt{\kappa}\log(1/\varepsilon))$ for the conjugate gradient
+method when $A$ is positive definite~\cite{harrow2009hhl}. HHL is
+exponentially better in $N$, but worse in $\kappa$ and $\varepsilon$, and this
+matters in practice. For the 2D Poisson equation on a grid of $N$ points,
+$s=5$ but $\kappa$ grows like $N$: without preconditioning, the HHL bound
+becomes $\tilde{O}(N^2)$, worse than the $O(N^{3/2})$ of conjugate gradient.
+
+\paragraph{Four conditions.}
+Aaronson~\cite{aaronson2015fineprint} lists what the exponential speed-up
+requires: (i)~$\ket{b}$ can be prepared quickly; (ii)~$e^{iAt}$ can be applied
+efficiently, e.g.\ because $A$ is sparse; (iii)~$\kappa$ is small; (iv)~the
+user only needs limited information about $\ket{x}$, not all its entries. If
+any of these costs grows like a power of $N$, the exponential speed-up is lost. The
+paper's example cannot reveal these conditions because it meets them
+trivially: $\mathbf{b}=(0,1)$ takes one $X$ gate, $U$ is a single-qubit gate,
+$\kappa=2$, and there are only two probabilities to read.
+
+\paragraph{A circular example.}
+To build the circuit, the paper diagonalises $A$ classically, then derives
+$U$, $t$, $C$ and the rotation angles from the result. But once the
+eigenvalues and eigenvectors are known, $\mathbf{x}$ follows directly and HHL
+is no longer needed. The authors note that $U$ would in practice come from
+Hamiltonian simulation, but do not explain how to choose $t$ and the rotations
+when the spectrum is unknown. In that case, $\tilde\lambda_j$ is generally not an
+integer. In my own phase estimation test with $\varphi=1/3$ and three clock
+qubits, the best estimate, $3/8$, has a probability of only $0.69$, and
+dividing by it instead of $1/3$ gives an $11\%$ error. Small eigenvalues may
+even be rounded to $0$, so the clock needs at least about $\log_2\kappa$
+qubits.
+
+\paragraph{Noise.}
+\Cref{sec:example} showed that noise already spoils a $2\times2$ system. HHL
+is therefore an algorithm for future fault-tolerant computers. For current
+devices, the Variational Quantum Linear Solver~\cite{bravoprieto2023vqls}
+trains short circuits with a classical optimiser. It was run on hardware up to
+$1024\times1024$, but its favourable scaling is only observed on examples, not
+proven.
+
+\paragraph{Machine learning and dequantization.}
+HHL is a building block of many quantum machine learning
+algorithms~\cite{duan2020survey}, which inherit its conditions. The way data
+are accessed is decisive. Tang~\cite{tang2019recommendation} showed that a
+quantum recommendation algorithm, once a leading candidate for an exponential
+speed-up, has a classical counterpart that is only polynomially slower, if it
+is given comparable access to a low-rank matrix. This does not dequantize HHL
+itself: inverting sparse, well-conditioned matrices is
+BQP-complete~\cite{harrow2009hhl}, so an efficient classical algorithm for the
+general case is unlikely.
+
+\paragraph{Successors.}
+Childs, Kothari and Somma~\cite{childs2017precision} avoid phase estimation
+and reduce the dependence on precision from $1/\varepsilon$ to a polynomial in
+$\log(1/\varepsilon)$. The quantum singular value
+transformation~\cite{martyn2021grand} goes further: it applies a polynomial to
+the singular values of a matrix embedded in a unitary, and inversion becomes
+the special case of a polynomial close to $1/x$. Both improve the algorithm,
+but they still start from a prepared $\ket{b}$ and end with a quantum state:
+conditions (i) and (iv) remain.
