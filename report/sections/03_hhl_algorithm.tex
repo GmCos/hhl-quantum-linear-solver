@@ -1,6 +1,6 @@
 \section{The HHL Algorithm}
 \label{sec:hhl}
-% Target length: ~1 page (text + Figure 2).
+% Target length: ~1 page (text + Figure 1).
 
 \paragraph{Idea.}
 A Hermitian matrix can be written $A=\sum_j \lambda_j\ket{u_j}\bra{u_j}$, with
@@ -15,9 +15,9 @@ $\left(\begin{smallmatrix}0 & A\\ A^\dagger & 0\end{smallmatrix}\right)$.
 The circuit (\cref{fig:hhl}) uses $n_b$ qubits for $\ket{b}$ (so $N=2^{n_b}$),
 an $n$-qubit clock register and one ancilla.
 \begin{enumerate}
-  \item \textbf{State preparation:} load $\mathbf{b}$ into the amplitudes of
+  \item \textbf{State preparation.} Load $\mathbf{b}$ into the amplitudes of
         the $b$ register.
-  \item \textbf{Phase estimation} with $U=e^{iAt}$ (\cref{sec:background}).
+  \item \textbf{Phase estimation.} Apply QPE with $U=e^{iAt}$ (\cref{sec:background}).
         Since $U$ multiplies $\ket{u_j}$ by $e^{i\lambda_j t}$, the clock
         receives an $n$-bit estimate of $\tilde\lambda_j=2^n\lambda_j t/2\pi$
         (exact when $\tilde\lambda_j$ is an integer), yielding the entangled
@@ -27,31 +27,30 @@ an $n$-qubit clock register and one ancilla.
         amplitude $C/\tilde\lambda_j$ on $\ket{1}$. This is the division step:
         since $\tilde\lambda_j\propto\lambda_j$, it divides by $\lambda_j$ up
         to a constant.
-  \item \textbf{Measurement:} outcome $1$ on the ancilla means success;
-        otherwise the circuit is rerun.
   \item \textbf{Uncomputation.} Inverse phase estimation resets the clock to
-        $\ket{0\dots0}$ and disentangles it, leaving the $b$ register
-        proportional to $A^{-1}\ket{b}$. (The paper measures the ancilla
-        first, which is equivalent.)
+        $\ket{0\dots0}$ and disentangles it.
+  \item \textbf{Measurement.} Outcome $1$ on the ancilla means success and
+        leaves the $b$ register proportional to $A^{-1}\ket{b}$; otherwise
+        the circuit is rerun. (The paper measures the ancilla before step~4,
+        which is equivalent.)
 \end{enumerate}
 
-\begin{figure}[t]
+\begin{figure}[htb]
   \centering
   \begin{quantikz}[row sep=0.3cm, column sep=0.4cm]
     \lstick{ancilla: $\ket{0}$}                & \qw                          & \qw                                      & \gate{R_Y(\theta_{\tilde\lambda})} & \qw                                               & \meter{} \\
     \lstick{clock: $\ket{0}^{\otimes n}$}      & \qw                          & \gate[2]{\mathrm{QPE}\big(e^{iAt}\big)}  & \ctrl{-1}                          & \gate[2]{\mathrm{QPE}^\dagger\big(e^{iAt}\big)}   & \qw \rstick{$\ket{0}^{\otimes n}$} \\
     \lstick{$b$: $\ket{0}^{\otimes n_b}$}      & \gate{\mathrm{prep}(\mathbf{b})} & \qw                                  & \qw                                & \qw                                               & \qw \rstick{$\propto A^{-1}\ket{b}$ if ancilla $=1$}
   \end{quantikz}
-  \caption{The HHL circuit: state preparation, phase estimation, controlled
-    rotation, inverse phase estimation and ancilla measurement.}
+  \caption{The HHL circuit (steps 1--5).}
   \label{fig:hhl}
 \end{figure}
 
 \paragraph{Choice of $t$.}
 Since phases are defined modulo one turn, $t$ must keep every
-$\lambda_j t/2\pi$ in $(0,1)$: above $1$, eigenvalues alias; at $0$,
-$\tilde\lambda_j$ cannot be inverted. We assume $\lambda_j>0$ (negative
-eigenvalues need a signed clock). Choosing $t$ to get integer
+$\lambda_j t/2\pi$ in $(0,1)$: above $1$, two different eigenvalues can give
+the same phase; at $0$, $\tilde\lambda_j$ cannot be inverted. We assume
+$\lambda_j>0$. Choosing $t$ to get integer
 $\tilde\lambda_j$ requires knowing the eigenvalues (\cref{sec:discussion}).
 
 \paragraph{Choice of $C$.}
@@ -64,6 +63,4 @@ with amplitude amplification~\cite{harrow2009hhl}.
 \paragraph{A quantum output.}
 HHL returns the state $\ket{x}=\mathbf{x}/\|\mathbf{x}\|$, not $\mathbf{x}$:
 the norm is lost, and measurements only give $|x_i|^2/\|\mathbf{x}\|^2$, not
-the signs or phases of the $x_i$. Reading all $N$ components would take at
-least order $N$ runs, cancelling the exponential speed-up
-(\cref{sec:discussion}).
+the signs or phases of the $x_i$.

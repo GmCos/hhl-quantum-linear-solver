@@ -8,39 +8,35 @@ The paper solves $A\mathbf{x}=\mathbf{b}$ with
 $A=\left(\begin{smallmatrix}1 & -1/3\\ -1/3 & 1\end{smallmatrix}\right)$ and
 $\mathbf{b}=(0,1)$, whose solution $\mathbf{x}=(3/8,\,9/8)$ gives
 $|x_0|^2:|x_1|^2=1:9$. The eigenvalues are $\lambda_0=2/3$ and
-$\lambda_1=4/3$, and $\mathbf{b}$ has equal weight on both eigenvectors. With
+$\lambda_1=4/3$. With
 $n=2$ clock qubits and $t=3\pi/4$, phase estimation is exact:
 $\tilde\lambda_0=1$ ($\ket{01}$) and $\tilde\lambda_1=2$ ($\ket{10}$). With
-$C=1$, the rotation angles are $\pi$ and $\pi/3$, and theory predicts
+$C=1$, the rotation angles are $\pi$ and $\pi/3$; writing $b$ and $a$ for the
+measured values of the $b$ register and the ancilla, theory predicts
 $P(a=1)=5/8$, $P(b=0,a=1)=1/16$ and $P(b=1,a=1)=9/16$.
 
 \paragraph{Method.}
-I rebuilt the paper's 4-qubit circuit gate by gate in Qiskit; unit tests check
+I rebuilt the paper's four-qubit circuit gate by gate in Qiskit; unit tests check
 on the exact state vector that it yields the $1:9$ ratio and resets the clock
-to $\ket{00}$. Each run uses 8192 shots, as in the paper: an ideal simulator;
-a simple noise model (depolarizing error $p_2$ on each CNOT, $p_2/10$ on
+to $\ket{00}$. With 8192 shots per run, as in the paper's hardware run, I used three settings: an ideal simulator;
+a simple noise model (depolarising error $p_2$ on each CNOT, $p_2/10$ on
 single-qubit gates, readout error $p_2$), illustrative rather than calibrated,
 with $p_2$ from $0$ to $5\%$; and the stored noise model of
 \texttt{ibmq\_santiago}, the device used in the paper.
 
 \paragraph{Results.}
-All results are gathered in \cref{tab:results} (\cref{app:supplementary}).
-The ideal simulation reproduces the paper's simulator results within sampling
-error (ratio $8.91$, against $9$ in theory and $8.95$ in the paper). Even so, it only yields proportions: neither the
-norm of $\mathbf{x}$ nor the relative sign of its components
-(\cref{sec:hhl}). Noise degrades the answer quickly (\cref{fig:noise}): with a
-$1\%$ CNOT error, the ratio already falls from $9$ to $4.9$; at $5\%$, it
+The ideal simulation (\cref{tab:results}, \cref{app:supplementary}) reproduces the paper's simulator results within sampling
+error (ratio $8.91$, against $9$ in theory and $8.95$ in the paper). Noise degrades the answer quickly (\cref{fig:noise}): with
+$p_2=1\%$, the ratio already falls from $9$ to $4.9$; at $5\%$, it
 drops to $1.8$ and $P(b=1\mid a=1)=0.64$ approaches $0.5$, the value of a
-random guess. Meanwhile, $P(a=1)$ barely changes ($0.63$ to $0.55$):
+random guess. Meanwhile, $P(a=1)$ changes much less ($0.63$ to $0.55$):
 post-selection does not filter out noise, and a successful ancilla does not
 mean a correct result.
 
 The cause is the real cost of the circuit. Compiled into the native gates
 \{\texttt{cx}, \texttt{rz}, \texttt{sx}, \texttt{x}\}, it needs 18 CNOTs
 (depth 74) for a $2\times2$ system; mapped onto the linear connectivity of
-\texttt{ibmq\_santiago}, it needs 27 (depth 85), the extra gates mostly coming
-from the SWAPs needed for routing. Yet the stored santiago noise model gives a
+\texttt{ibmq\_santiago}, it needs 27 (depth 85), mostly because of SWAPs. Even so, the stored \texttt{ibmq\_santiago} noise model gives a
 ratio of $4.8$, far better than the $2.5$ measured on the device: noise models
 capture only part of the real errors, and error rates drift between
-calibrations. Finally, the example works this well only because $t$ and $C$
-were chosen from eigenvalues computed beforehand (\cref{sec:discussion}).
+calibrations.

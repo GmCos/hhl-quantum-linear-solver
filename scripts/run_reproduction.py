@@ -1,7 +1,7 @@
 """Section 4 experiments: reproduce the paper's 2x2 HHL example with shots and noise.
 
 Runs, for the paper's circuit (src/hhl/paper_example.py):
-  1. an ideal shot-based simulation (8192 shots, as in the paper's Fig. 4);
+  1. an ideal shot-based simulation (8192 shots, as in the paper's hardware run; its simulator run used 65536);
   2. a sweep over a simple depolarizing + readout noise model;
   3. optionally, a simulation of ibmq_santiago from its stored noise data
      (only if qiskit-ibm-runtime is installed: pip install qiskit-ibm-runtime);
@@ -171,8 +171,9 @@ def plot_noise_sweep(sweep: list) -> None:
     ax.axhline(santiago, color=ORANGE, linewidth=1, linestyle=":")
     ax.axhline(0.5, color=GREY, linewidth=1, linestyle="-.")
     ax.text(p2[-1], 0.9, "theory 0.9", fontsize=7, color=TEXT, ha="right", va="bottom")
-    ax.text(p2[-1], santiago, f"paper, ibmq_santiago {santiago:.2f}", fontsize=7, color=TEXT,
-            ha="right", va="bottom")
+    # Label on the left, where the curve is well above the line
+    ax.text(p2[0], santiago, f"paper, ibmq_santiago {santiago:.2f}", fontsize=7, color=TEXT,
+            ha="left", va="bottom")
     ax.text(p2[-1], 0.5, "no information 0.5", fontsize=7, color=TEXT, ha="right", va="bottom")
     ax.set_xlabel("Two-qubit gate error (%)", fontsize=8, color=TEXT)
     ax.set_ylabel(r"$P(b=1 \mid a=1)$", fontsize=8, color=TEXT)

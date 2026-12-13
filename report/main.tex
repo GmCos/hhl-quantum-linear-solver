@@ -27,8 +27,9 @@
 
 % Tighter section spacing
 \usepackage{titlesec}
-\titlespacing*{\section}{0pt}{1.2ex plus .5ex minus .2ex}{0.6ex plus .2ex}
-\titlespacing*{\subsection}{0pt}{1ex plus .4ex minus .2ex}{0.4ex plus .2ex}
+\titlespacing*{\section}{0pt}{1.8ex plus .6ex minus .2ex}{0.9ex plus .2ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .6ex minus .2ex}{0.8ex plus .2ex}
+\titlespacing*{\paragraph}{0pt}{2.5ex plus .8ex minus .2ex}{1em}
 
 % ---------- Maths and quantum notation ----------
 \usepackage{amsmath,amssymb}
@@ -42,18 +43,19 @@
 \usepackage{booktabs}
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage{enumitem}
-\setlist{itemsep=1pt,topsep=3pt}
+\setlist{itemsep=2pt,topsep=4pt}
 
 % ---------- References and links ----------
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage[capitalise,noabbrev]{cleveref}
+\hypersetup{pdftitle={HHL: The Promise and Its Conditions},pdfauthor={Guilhem Causse}}
 
 % ---------- Title block ----------
 \title{\vspace{-1.5cm}\textbf{HHL: The Promise and Its Conditions}\\[0.3em]
   \large A critical reading of Zaman, Morrell \& Wong,
-  \emph{A Step-by-Step HHL Algorithm Walkthrough} (IEEE Access, 2023)}
+  \emph{A Step-by-Step HHL Algorithm Walkthrough\ldots} (IEEE Access, 2023)}
 \author{Guilhem Causse\\
   \small M2 Computer Science (Artificial Intelligence), Universit\'e de Bordeaux\\
   \small Supervisor: Pierre Ramet (LaBRI)}
@@ -70,8 +72,8 @@
   system solved with four qubits. This report presents the algorithm,
   reproduces their example in Qiskit and extends it with noisy simulations and
   a gate count: the expected $1:9$ ratio is recovered on an ideal simulator,
-  but the circuit already needs 18 CNOTs and a $1\%$ error per CNOT nearly
-  halves the ratio. Drawing on the literature, it then shows that the
+  but the circuit already needs 18 CNOTs and, in a simple noise model, a $1\%$
+  two-qubit error rate nearly halves the ratio. Drawing on the literature, it then shows that the
   speed-up holds only under strict conditions on the input, the matrix and
   the output, which the paper's example meets trivially and partly by
   construction.
@@ -84,6 +86,8 @@
 \input{sections/05_discussion}
 \input{sections/06_conclusion}
 
+\renewcommand{\bibfont}{\small}
+\setlength{\bibsep}{2pt}
 \bibliographystyle{unsrtnat}
 \bibliography{../references}
 

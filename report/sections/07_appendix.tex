@@ -1,6 +1,6 @@
 % Appendix: counted outside the 4-page limit (A. Guermouche, 27/11/2026).
 \section{Supplementary Figures and Results}
-\label{app:supplementary}
+\label[appendix]{app:supplementary}
 % Number appendix floats A.1, A.2... so they are not confused with the main text.
 \setcounter{figure}{0}\setcounter{table}{0}
 \renewcommand{\thefigure}{A.\arabic{figure}}\renewcommand{\theHfigure}{A.\arabic{figure}}
@@ -33,7 +33,8 @@
     Theory                                   & 9.00 & 0.900 & 0.625 \\
     My simulation, ideal                     & 8.91 & 0.899 & 0.632 \\
     My simulation, noise $p_2=1\%$           & 4.86 & 0.829 & 0.609 \\
-    My simulation, santiago noise model      & 4.79 & 0.827 & 0.603 \\
+    My simulation, noise $p_2=5\%$           & 1.77 & 0.640 & 0.547 \\
+    My simulation, \texttt{ibmq\_santiago} noise model & 4.79 & 0.827 & 0.603 \\
     Paper~\cite{zaman2023hhl}, IBM simulator (its Fig.~4)            & 8.95 & 0.900 & 0.627 \\
     Paper~\cite{zaman2023hhl}, \texttt{ibmq\_santiago} (its Fig.~5)  & 2.54 & 0.718 & 0.503 \\
     \bottomrule
@@ -44,6 +45,9 @@
   \centering
   \includegraphics[width=0.6\linewidth]{hhl_noise_sweep}
   \caption{Fraction of $b=1$ among successful runs, $P(b=1\mid a=1)$, versus
-    the two-qubit gate error $p_2$ of the simple noise model.}
+    the two-qubit gate error $p_2$ of the simple noise model. In this model, the
+    value measured on \texttt{ibmq\_santiago} in the paper ($0.72$)
+    corresponds to $p_2\approx3\%$, whereas the stored \texttt{ibmq\_santiago}
+    noise model behaves like $p_2\approx1\%$ (\cref{tab:results}).}
   \label{fig:noise}
 \end{figure}
