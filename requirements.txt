@@ -8,8 +8,5 @@ numpy
 scipy
 matplotlib
 
-# Notebooks
-jupyterlab
-
 # Tests
 pytest

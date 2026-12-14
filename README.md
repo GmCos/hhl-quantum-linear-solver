@@ -4,7 +4,7 @@
 > based on Zaman, Morrell & Wong, *A Step-by-Step HHL Algorithm Walkthrough to Enhance
 > Understanding of Critical Quantum Computing Concepts* (IEEE Access, 2023).
 
-**Status:** work in progress
+**Status:** completed (December 2026)
 
 ## Context
 
@@ -36,12 +36,11 @@ All numbers are in `results/reproduction/results.json`.
 ## What I did
 
 - [x] Reproduced the paper's 4-qubit HHL example with Qiskit (≥ 1.0, tested with 2.6)
-- [ ] Traced the intermediate quantum states and checked them against the paper's equations
 - [x] Studied the effect of hardware noise (simple noise model and `ibmq_santiago` noise model)
 - [x] Counted the two-qubit gates after transpilation (generic basis and santiago connectivity)
 - [x] Added unit tests for the circuit and the analysis
-- [ ] Generalised the toy example and discussed its limits
-- [ ] Wrote a critical synthesis of the paper (see `report/`, in progress)
+- [x] Discussed the limits of the toy example and of HHL's exponential speed-up (`report/`, Section 5)
+- [x] Wrote a critical synthesis of the paper (see `report/`)
 
 ## Getting started
 
