@@ -65,7 +65,8 @@ python scripts/run_reproduction.py   # run all experiments, save results and fig
 ├── src/hhl/          Reusable code (the paper's circuit, analysis of the measurements)
 ├── tests/            Unit tests (pytest)
 ├── results/          Figures used in the report and raw results (JSON)
-├── learning/         Learning notes and exercises (Exo7 "Quantum" course, etc.)
+├── learning/         Exercises written while learning the basics (Exo7 "Quantum" course
+│                     by A. Bodin, J. Watrous's "Understanding Quantum Information and Computation")
 ├── report/           Synthesis (LaTeX sources)
 └── references.bib    Bibliography
 ```
@@ -84,11 +85,11 @@ See `references.bib` for the full bibliography.
 
 ## Acknowledgements
 
-- Supervision: Pierre Ramet (University of Bordeaux)
-- Learning resources: Arnaud Bodin's *Quantum* course (Exo7), John Watrous's
-  *Understanding Quantum Information and Computation*
-- The simulation code was written with the help of an AI assistant (Claude); I checked the
-  results, ran the tests and interpreted the numbers.
+I thank Pierre Ramet (LaBRI, University of Bordeaux), who supervised this study,
+for his guidance.
+
+The simulation code was written with the help of an AI assistant (Claude); I checked the
+results, ran the tests and interpreted the numbers.
 
 ## License
 
