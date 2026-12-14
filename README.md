@@ -45,7 +45,7 @@ All numbers are in `results/reproduction/results.json`.
 ## Getting started
 
 ```bash
-git clone https://github.com/GmCos/hhl-quantum-linear-solver.git
+git clone https://github.com/gmcausse/hhl-quantum-linear-solver.git
 cd hhl-quantum-linear-solver
 python -m venv .venv
 source .venv/bin/activate
